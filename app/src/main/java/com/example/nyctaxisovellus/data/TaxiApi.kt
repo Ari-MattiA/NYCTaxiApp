@@ -4,13 +4,13 @@ import retrofit2.http.GET
 import retrofit2.http.Path
 
 data class AvgAmountItem(
-    val dt: String,
-    val avg_amount: Double
+    val dt: String?,
+    val avg_amount: Double?
 )
 
 data class PaymentType(
-    val id: Int,
-    val name: String
+    val id: Int?,
+    val name: String?
 )
 
 interface TaxiApi {

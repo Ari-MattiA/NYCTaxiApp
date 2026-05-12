@@ -74,7 +74,7 @@ fun DashboardScreen() {
             try {
                 data = RetrofitClient.api.getAverageAmounts(dateInput, selectedStep)
             } catch (e: Exception) {
-                error = e.message
+                error = e.message ?: "Tuntematon virhe"
             } finally {
                 loading = false
             }
@@ -164,7 +164,7 @@ fun PaymentTypesScreen() {
             try {
                 data = RetrofitClient.api.getPaymentTypes()
             } catch (e: Exception) {
-                error = e.message
+                error = e.message ?: "Tuntematon virhe"
             } finally {
                 loading = false
             }
@@ -199,10 +199,10 @@ fun PaymentTypesScreen() {
         ) {
             Column(modifier = Modifier.padding(12.dp)) {
                 Text(
-                    text = item.name,
+                    text = item.name ?: "Unknown",
                     style = MaterialTheme.typography.titleMedium
                 )
-                Text("ID: ${item.id}")
+                Text("ID: ${item.id ?: "-"}")
             }
         }
     }
@@ -210,18 +210,20 @@ fun PaymentTypesScreen() {
 
 @Composable
 fun BarChart(data: List<AvgAmountItem>) {
-    val maxValue = data.maxOfOrNull { it.avg_amount } ?: 1.0
+    val maxValue = data.maxOfOrNull { it.avg_amount ?: 0.0 } ?: 1.0
+    val safeMaxValue = if (maxValue <= 0.0) 1.0 else maxValue
 
     Column(modifier = Modifier.fillMaxWidth()) {
         data.forEach { item ->
-            val ratio = (item.avg_amount / maxValue).toFloat()
+            val value = item.avg_amount ?: 0.0
+            val ratio = (value / safeMaxValue).toFloat().coerceIn(0f, 1f)
 
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.padding(vertical = 4.dp)
             ) {
                 Text(
-                    text = item.dt,
+                    text = item.dt ?: "N/A",
                     modifier = Modifier.width(95.dp)
                 )
 
@@ -241,10 +243,10 @@ fun BarChart(data: List<AvgAmountItem>) {
                 Spacer(modifier = Modifier.width(8.dp))
 
                 Text(
-                    text = "${"%.1f".format(item.avg_amount)} $",
+                    text = "${"%.1f".format(value)} $",
                     modifier = Modifier.width(60.dp)
                 )
             }
         }
     }
-} 
+}
