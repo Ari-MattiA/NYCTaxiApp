@@ -20,6 +20,7 @@ interface TaxiApi {
         @Path("step") step: String
     ): List<AvgAmountItem>
 
+
     @GET("api/v1/payment_types")
     suspend fun getPaymentTypes(): List<PaymentType>
 }

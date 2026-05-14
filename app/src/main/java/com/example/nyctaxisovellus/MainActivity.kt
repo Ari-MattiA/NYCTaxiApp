@@ -206,8 +206,8 @@ fun PaymentTypesScreen() {
             }
         }
     }
-}
 
+}
 @Composable
 fun BarChart(data: List<AvgAmountItem>) {
     val maxValue = data.maxOfOrNull { it.avg_amount ?: 0.0 } ?: 1.0
